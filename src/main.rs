@@ -1,12 +1,14 @@
-use std::{fmt::Debug, time::{Duration, SystemTime}};
 use chrono::{TimeDelta, prelude::*};
-use clap::{Parser};
-
+use clap::Parser;
+use std::fmt::Debug;
 
 #[derive(Parser, Debug)]
-#[command(version, about = "This tool adds a number of seconds to add to the current time")]
+#[command(
+    version,
+    about = "This tool adds a number of seconds to add to the current time"
+)]
 struct Args {
-    #[arg(short, long, default_value_t=0)]
+    #[arg(short, long, default_value_t = 0)]
     seconds: i64,
 }
 
@@ -20,7 +22,6 @@ fn main() {
 
     match result {
         None | Some(None) => eprint!("Error with time: {:?} + {:?}", now, seconds),
-        Some(Some(time)) => println!("{}", time.naive_local())
-        
+        Some(Some(time)) => println!("{}", time.naive_local()),
     }
 }
